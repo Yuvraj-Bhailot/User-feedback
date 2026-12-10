@@ -9,8 +9,11 @@ import org.springframework.stereotype.Service;
 
 import com.uf.dto.FeedbackDto;
 import com.uf.entity.Feedback;
+import com.uf.entity.Users;
 import com.uf.repository.FeedbackRepository;
+import com.uf.repository.UsersRepository;
 import com.uf.util.EntityMapper;
+import com.uf.util.UserRole;
 
 import lombok.RequiredArgsConstructor;
 
@@ -20,6 +23,7 @@ public class FeedbackServiceImpl implements FeedbackService{
 
 	private final EntityMapper mapper;
 	private final FeedbackRepository repository;
+	private final UsersRepository usersRepository;
 	
 	@Override
 	public ResponseEntity<Void> updateFeedback(FeedbackDto feedbackDto) {
@@ -44,18 +48,23 @@ public class FeedbackServiceImpl implements FeedbackService{
 	}
 
 	@Override
-	public ResponseEntity<Void> deleteFeedback(Integer feedbackId) {
+	public ResponseEntity<Void> deleteFeedback(Integer userId, Integer feedbackId) {
 		Optional<Feedback> optional = repository.findById(feedbackId);
+		Optional<Users> optionalUser = usersRepository.findById(userId);
 		
-		if (optional.isPresent()) {
+		if (optional.isPresent() && optionalUser.isPresent()) {
 			Feedback feedback = optional.get();
+			Users user = optionalUser.get();
 			
-			repository.delete(feedback);
+			if (user.getRole()==UserRole.ADMIN) {
+				repository.delete(feedback);				
+				return ResponseEntity.status(HttpStatus.NO_CONTENT).header("message", "Feedback deleted").build();
+			}
+			return ResponseEntity.status(HttpStatus.FORBIDDEN).header("message", "access denied").build();
 			
-			return ResponseEntity.status(HttpStatus.NO_CONTENT).header("message", "Feedback deleted").build();
 		}
 		
-		return ResponseEntity.status(HttpStatus.BAD_REQUEST).header("message", "invalid feedback id").build();
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).header("message", "invalid id").build();
 	}
 
 	@Override

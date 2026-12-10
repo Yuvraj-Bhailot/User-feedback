@@ -30,8 +30,8 @@ public class FeedbackController {
 	}
 	
 	@DeleteMapping("/deleteFeedback")
-	public ResponseEntity<Void> deleteFeedback(@RequestParam Integer feedbackId){
-		return service.deleteFeedback(feedbackId);
+	public ResponseEntity<Void> deleteFeedback(@RequestParam Integer userId, @RequestParam Integer feedbackId){
+		return service.deleteFeedback(userId, feedbackId);
 	}
 	
 	@GetMapping("/fetchFeedbackById/{feedbackId}")
