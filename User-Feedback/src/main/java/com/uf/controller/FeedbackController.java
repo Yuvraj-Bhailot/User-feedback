@@ -15,7 +15,6 @@ import com.uf.dto.FeedbackDto;
 import com.uf.entity.Feedback;
 import com.uf.service.FeedbackService;
 
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController

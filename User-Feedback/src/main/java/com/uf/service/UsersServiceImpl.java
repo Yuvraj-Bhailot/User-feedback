@@ -15,6 +15,7 @@ import com.uf.entity.Feedback;
 import com.uf.entity.Users;
 import com.uf.repository.UsersRepository;
 import com.uf.util.EntityMapper;
+import com.uf.util.UserRole;
 
 import lombok.RequiredArgsConstructor;
 
@@ -28,6 +29,11 @@ public class UsersServiceImpl implements UsersService{
 	@Override
 	public ResponseEntity<Void> register(UsersDto userDto) {
 		Users user = mapper.convertUserDtoToEntity(userDto);
+		
+		if (user.getRole()==null) {
+			user.setRole(UserRole.USER);
+		}
+		
 		repository.save(user);
 		return ResponseEntity.status(HttpStatus.CREATED).header("message", "User register").build();
 	}
