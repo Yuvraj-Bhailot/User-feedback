@@ -24,8 +24,4 @@ public class Feedback {
 	@Column(name = "created_at")
 	private LocalDateTime createAt;
 	
-	@ManyToOne
-	@JoinColumn(name = "user_id")
-	private Users user;
-	
 }

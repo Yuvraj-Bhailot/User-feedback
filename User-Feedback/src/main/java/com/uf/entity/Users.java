@@ -30,7 +30,7 @@ public class Users {
 	@Enumerated(EnumType.STRING)
 	private UserRole role;
 	
-	@OneToMany(mappedBy = "user", cascade = CascadeType.PERSIST)
+	@OneToMany(cascade = CascadeType.ALL)
 	private List<Feedback> feedbacks;
 	
 }

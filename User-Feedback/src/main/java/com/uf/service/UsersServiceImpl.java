@@ -74,5 +74,21 @@ public class UsersServiceImpl implements UsersService{
 		
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).header("message", "user not found").build();
 	}
+
+	@Override
+	public ResponseEntity<Users> login(String name, String password) {
+		Optional<Users> optional = repository.findByName(name);
+		
+		if (optional.isPresent()) {
+			Users user = optional.get();
+			
+			if (user.getPassword().equals(password)) {
+				return ResponseEntity.status(HttpStatus.OK).header("message", "User login Success").body(user);
+			}
+			return ResponseEntity.status(HttpStatus.NO_CONTENT).header("message", "User login fail").build();
+		}
+		
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).header("message", "No user found").build();
+	}
 	
 }
